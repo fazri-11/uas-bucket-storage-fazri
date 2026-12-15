@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cloud Bucket Storage — Institusi Pendidikan
 
-## Getting Started
+Aplikasi web simulasi **Cloud Bucket Storage** untuk institusi pendidikan menggunakan **Next.js (App Router)**, **Tailwind CSS**, dan **Supabase** (Database & Storage).
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Manajemen Bucket**: Membuat bucket baru, berpindah antar bucket dari sidebar, memantau jumlah item dan total kapasitas terpakai, serta menghapus bucket dengan konfirmasi.
+- **Manajemen Folder & Subfolder**: Membuat folder bertingkat di dalam bucket dan navigasi melalui breadcrumb yang dapat diklik.
+- **Upload File ke Supabase Storage**: Mendukung *drag-and-drop* serta tombol **Unggah file** dengan validasi format **PDF, DOCX, XLSX, dan JPG/JPEG**.
+- **Preview, Unduh & Hapus File**: Melihat pratinjau langsung file PDF dan JPG/JPEG, mengunduh file dengan nama asli, dan menghapus file dari database serta Supabase Storage.
+- **Pencarian Real-time**: Mencari folder dan file berdasarkan nama secara *real-time* di bucket aktif maupun lintas seluruh bucket.
+
+## Cara Setup Supabase
+
+1. Buat project baru di [Supabase](https://supabase.com).
+2. Buka **SQL Editor** di Supabase Dashboard, lalu salin dan jalankan seluruh isi file [`supabase/schema.sql`](./supabase/schema.sql).
+   - Script ini membuat tabel `buckets`, `folders`, `files`, RLS policies, dan bucket fisik `cloud-storage` di Supabase Storage.
+3. Salin `.env.example` menjadi `.env.local` dan isi kredensial project Supabase Anda:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Jalankan server pengembangan:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Buka `http://localhost:3000` di browser.
